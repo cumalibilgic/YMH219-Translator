@@ -130,6 +130,7 @@ public sealed class MainForm : Form
         _cevirBtn.Enabled = false;
         _durumLabel.ForeColor = Color.DimGray;
         _durumLabel.Text = "Çevriliyor...";
+        _sonucBox.Clear();
         UseWaitCursor = true;
 
         try
