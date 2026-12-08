@@ -59,7 +59,7 @@ public sealed class MainForm : Form
         kok.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 35));
 
         // Sol: çeviri alanı
-        var sol = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 6 };
+        var sol = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 5 };
         sol.RowStyles.Add(new RowStyle(SizeType.AutoSize));
         sol.RowStyles.Add(new RowStyle(SizeType.Percent, 50));
         sol.RowStyles.Add(new RowStyle(SizeType.AutoSize));
@@ -78,9 +78,7 @@ public sealed class MainForm : Form
 
         _girdiBox.Dock = DockStyle.Fill;
         _sonucBox.Dock = DockStyle.Fill;
-        _cevirBtn.Dock = DockStyle.Left;
-        _cevirBtn.Width = 120;
-        _cevirBtn.Height = 36;
+        _cevirBtn.Size = new Size(120, 36);
 
         var butonSatiri = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
         butonSatiri.Controls.Add(_cevirBtn);
