@@ -34,7 +34,7 @@ Komut satırından: `dotnet run`
 | `Forms/MainForm.cs` | Arayüz |
 
 ## Ekran Görüntüleri
-| Çeviri | Hata durumu (çevrimdışı) |
+| Çeviri | Hata durumu (boş giriş) |
 |---|---|
 | ![Çeviri](docs/ekran1-ceviri.png) | ![Hata](docs/ekran2-hata.png) |
 
