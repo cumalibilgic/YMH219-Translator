@@ -75,9 +75,15 @@ public sealed class CeviriServisi : IDisposable
             throw new CeviriHatasi($"Servis çeviriyi reddetti ({durum}): {detay}");
         }
 
-        var sonuc = kok.GetProperty("responseData").GetProperty("translatedText").GetString();
+        if (!kok.TryGetProperty("responseData", out var veri) ||
+            !veri.TryGetProperty("translatedText", out var metin))
+            throw new CeviriHatasi("Servisten beklenmeyen biçimde bir cevap geldi.");
+
+        var sonuc = metin.GetString();
         if (string.IsNullOrWhiteSpace(sonuc))
             throw new CeviriHatasi("Servis boş bir çeviri döndürdü.");
+        if (sonuc.StartsWith("MYMEMORY WARNING", StringComparison.OrdinalIgnoreCase))
+            throw new CeviriHatasi("Servisin günlük ücretsiz çeviri sınırı doldu. Lütfen daha sonra tekrar deneyin.");
 
         return WebUtility.HtmlDecode(sonuc);
     }
