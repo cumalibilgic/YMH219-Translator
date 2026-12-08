@@ -1,0 +1,14 @@
+# Derleme çıktıları
+bin/
+obj/
+.vs/
+*.user
+*.suo
+publish/
+
+# API anahtarı / yerel ayarlar
+appsettings.local.json
+*.secret.json
+
+# Uygulamanın ürettiği dosyalar
+gecmis.txt
